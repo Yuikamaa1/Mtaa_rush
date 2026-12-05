@@ -1,0 +1,153 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\Mtaa Rush 1\\mtaa rush 1\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|e:\\mtaa rush 1\\mtaa rush 1\\assets\\scripts\\saveload.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\saveload.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|e:\\mtaa rush 1\\mtaa rush 1\\assets\\scripts\\mainmenucontrol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\mainmenucontrol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Mtaa Rush 1\\mtaa rush 1\\Assets\\scripts\\CollisionDetect.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\scripts\\CollisionDetect.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|e:\\mtaa rush 1\\mtaa rush 1\\assets\\scripts\\masterinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\masterinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|e:\\mtaa rush 1\\mtaa rush 1\\assets\\scripts\\segmentgenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\segmentgenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|e:\\mtaa rush 1\\mtaa rush 1\\assets\\scripts\\playermovement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\playermovement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|e:\\mtaa rush 1\\mtaa rush 1\\assets\\scripts\\loadtostage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\loadtostage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:2:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Mtaa Rush 1\\mtaa rush 1\\Assets\\scripts\\CollisionDetect.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:2:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\scripts\\CollisionDetect.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "SaveLoad.cs",
+              "DocumentMoniker": "E:\\Mtaa Rush 1\\mtaa rush 1\\Assets\\scripts\\SaveLoad.cs",
+              "RelativeDocumentMoniker": "Assets\\scripts\\SaveLoad.cs",
+              "ToolTip": "E:\\Mtaa Rush 1\\mtaa rush 1\\Assets\\scripts\\SaveLoad.cs",
+              "RelativeToolTip": "Assets\\scripts\\SaveLoad.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAA7wB0AAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-25T10:04:59.771Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "mainMenuControl.cs",
+              "DocumentMoniker": "E:\\Mtaa Rush 1\\mtaa rush 1\\Assets\\scripts\\mainMenuControl.cs",
+              "RelativeDocumentMoniker": "Assets\\scripts\\mainMenuControl.cs",
+              "ToolTip": "E:\\Mtaa Rush 1\\mtaa rush 1\\Assets\\scripts\\mainMenuControl.cs",
+              "RelativeToolTip": "Assets\\scripts\\mainMenuControl.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAA2wAgAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-19T09:45:53.693Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CollisionDetect.cs",
+              "DocumentMoniker": "E:\\Mtaa Rush 1\\mtaa rush 1\\Assets\\scripts\\CollisionDetect.cs",
+              "RelativeDocumentMoniker": "Assets\\scripts\\CollisionDetect.cs",
+              "ToolTip": "E:\\Mtaa Rush 1\\mtaa rush 1\\Assets\\scripts\\CollisionDetect.cs",
+              "RelativeToolTip": "Assets\\scripts\\CollisionDetect.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAA3wA8AAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-25T07:17:13.79Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "masterInfo.cs",
+              "DocumentMoniker": "E:\\Mtaa Rush 1\\mtaa rush 1\\Assets\\scripts\\masterInfo.cs",
+              "RelativeDocumentMoniker": "Assets\\scripts\\masterInfo.cs",
+              "ToolTip": "E:\\Mtaa Rush 1\\mtaa rush 1\\Assets\\scripts\\masterInfo.cs",
+              "RelativeToolTip": "Assets\\scripts\\masterInfo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-25T10:00:34.785Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "LoadToStage.cs",
+              "DocumentMoniker": "E:\\Mtaa Rush 1\\mtaa rush 1\\Assets\\scripts\\LoadToStage.cs",
+              "RelativeDocumentMoniker": "Assets\\scripts\\LoadToStage.cs",
+              "ToolTip": "E:\\Mtaa Rush 1\\mtaa rush 1\\Assets\\scripts\\LoadToStage.cs",
+              "RelativeToolTip": "Assets\\scripts\\LoadToStage.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-19T15:18:36.785Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "segmentGenerator.cs",
+              "DocumentMoniker": "E:\\Mtaa Rush 1\\mtaa rush 1\\Assets\\scripts\\segmentGenerator.cs",
+              "RelativeDocumentMoniker": "Assets\\scripts\\segmentGenerator.cs",
+              "ToolTip": "E:\\Mtaa Rush 1\\mtaa rush 1\\Assets\\scripts\\segmentGenerator.cs",
+              "RelativeToolTip": "Assets\\scripts\\segmentGenerator.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-23T10:11:19.819Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "playerMovement.cs",
+              "DocumentMoniker": "E:\\Mtaa Rush 1\\mtaa rush 1\\Assets\\scripts\\playerMovement.cs",
+              "RelativeDocumentMoniker": "Assets\\scripts\\playerMovement.cs",
+              "ToolTip": "E:\\Mtaa Rush 1\\mtaa rush 1\\Assets\\scripts\\playerMovement.cs",
+              "RelativeToolTip": "Assets\\scripts\\playerMovement.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABEAAABPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-19T15:26:59.392Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "CollisionDetect.cs",
+              "DocumentMoniker": "E:\\Mtaa Rush 1\\mtaa rush 1\\Assets\\scripts\\CollisionDetect.cs",
+              "RelativeDocumentMoniker": "Assets\\scripts\\CollisionDetect.cs",
+              "ToolTip": "E:\\Mtaa Rush 1\\mtaa rush 1\\Assets\\scripts\\CollisionDetect.cs",
+              "RelativeToolTip": "Assets\\scripts\\CollisionDetect.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-19T08:22:59.81Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
