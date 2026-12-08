@@ -59,7 +59,7 @@ public class mainMenuControl : MonoBehaviour
         buttonSelect.Play();
         fadeOut.SetActive(true);
         yield return new WaitForSeconds(1);
-        SceneManager.LoadScene(3); //current scene was 2
+        SceneManager.LoadScene(2); //current scene was 2
     }
     IEnumerator AnimCam()
     {

@@ -6,8 +6,8 @@ public class SpeedEscalation : MonoBehaviour
     public playerMovement movement;
 
     [Header("Speed Progression")]
-    public float speedIncreasePerSecond = 0.25f;
-    public float maxPlayerSpeed = 24f;
+    public float speedIncreasePerSecond = 0.15f;
+    public float maxPlayerSpeed = 19f;
     public bool scaleWithDistance = false;
     public float speedIncreasePer100Distance = 0.5f;
 

@@ -11,13 +11,13 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/desertRun.unity
     guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/stageSelect.unity
     guid: 2de94f39e9acec64fa5e4ec69c0c4de1
   - enabled: 1
     path: Assets/Scenes/information.unity
     guid: ecfcdf0752175534aa952fb06aa7efdf
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/pausePlay.unity
     guid: 0f8787739af5f264b8dee1b87f3d0a9f
   m_configObjects:

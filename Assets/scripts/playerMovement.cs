@@ -4,7 +4,7 @@ using UnityEngine;
 public class playerMovement : MonoBehaviour
 {
     [Header("Speed & Lane Settings")]
-    public float playerSpeed = 7f;
+    public float playerSpeed = 9f;
     public float laneSwitchSpeed = 12f;
     public float laneDistance = 2f;
     private int currentLane = 1; // 0 = Left, 1 = Middle, 2 = Right
@@ -29,6 +29,10 @@ public class playerMovement : MonoBehaviour
     public string runStateName = "Running";
     public string jumpStateName = "Jump";
     public string slideStateName = "Slide";
+
+    [Header("Movement FX")]
+    public AudioSource jumpFX;
+    public AudioSource slideFX;
 
     private CapsuleCollider capsuleCollider;
     private BoxCollider boxCollider;
@@ -190,6 +194,12 @@ public class playerMovement : MonoBehaviour
         if (jumpCoroutine != null)
             StopCoroutine(jumpCoroutine);
 
+        if (jumpFX != null)
+        {
+            jumpFX.Stop();
+            jumpFX.Play();
+        }
+
         jumpCoroutine = StartCoroutine(JumpRoutine());
     }
 
@@ -239,6 +249,12 @@ public class playerMovement : MonoBehaviour
 
         if (slideCoroutine != null)
             StopCoroutine(slideCoroutine);
+
+        if (slideFX != null)
+        {
+            slideFX.Stop();
+            slideFX.Play();
+        }
 
         slideCoroutine = StartCoroutine(SlideRoutine());
     }
