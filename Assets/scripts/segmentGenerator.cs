@@ -8,15 +8,19 @@ public class segementGenerator : MonoBehaviour
     public GameObject[] allowedStartSegments; // StartSegment, segment2, segment3, segment4, segment5, segment8
     public Transform playerTransform;
 
+    [Header("External Start Controller")]
+    [Tooltip("Check this if SegmentsAvatarStart handles spawning/positioning the starting segment.")]
+    [SerializeField] bool useExternalStartController = false;
+
     [Header("Segment Measurements")]
-    [SerializeField] int startSegmentZ = 0; // Starts at -25, ends at +25
-    [SerializeField] int segmentLength = 50; // -25 to +25 = 50 units
+    [SerializeField] int startSegmentZ = -24; // Center of starting segment (-49 to +1 if length is 50)
+    [SerializeField] int segmentLength = 50;
     [SerializeField] float spawnAheadDistance = 200f;
-    [SerializeField] float destroyBehindDistance = 15f; // How far past a segment's end before deleting it
+    [SerializeField] float destroyBehindDistance = 15f;
     [SerializeField] float checkInterval = 0.2f;
 
     [Header("Runtime Spawn State")]
-    [SerializeField] int zPos = 50;
+    [SerializeField] int zPos = 26;
     [SerializeField] int segmentNum;
     [SerializeField] bool isGameOver = false;
 
@@ -25,19 +29,59 @@ public class segementGenerator : MonoBehaviour
 
     void Start()
     {
-        if (playerTransform == null)
+        RefreshActivePlayerTransform();
+
+        if (!useExternalStartController)
         {
-            GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
-            if (playerObj != null)
-                playerTransform = playerObj.transform;
+            SpawnStartingSegment();
+        }
+        else
+        {
+            // Next segment begins immediately after the starting segment's front edge
+            zPos = startSegmentZ + segmentLength;
         }
 
-        SpawnStartingSegment();
         EnsureSegmentsAhead();
         CleanupPassedSegments();
 
         if (generatorRoutine == null)
             generatorRoutine = StartCoroutine(SegmentGenLoop());
+    }
+
+    // Call this from SegmentsAvatarStart after it places/spawns the starting segment
+    public void RegisterExternalStartSegment(GameObject startSegmentObj, int customStartZ = int.MinValue)
+    {
+        int effectiveStartZ = (customStartZ == int.MinValue) ? startSegmentZ : customStartZ;
+        startSegmentZ = effectiveStartZ;
+        zPos = effectiveStartZ + segmentLength;
+
+        if (startSegmentObj != null && !spawnedSegments.Contains(startSegmentObj))
+            spawnedSegments.Add(startSegmentObj);
+    }
+
+    private Transform RefreshActivePlayerTransform()
+    {
+        if (playerTransform != null && playerTransform.gameObject.activeInHierarchy)
+            return playerTransform;
+
+        playerMovement[] allMovements = FindObjectsByType<playerMovement>(FindObjectsSortMode.None);
+        for (int i = 0; i < allMovements.Length; i++)
+        {
+            if (allMovements[i] != null && allMovements[i].gameObject.activeInHierarchy)
+            {
+                playerTransform = allMovements[i].transform;
+                return playerTransform;
+            }
+        }
+
+        GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+        if (playerObj != null && playerObj.activeInHierarchy)
+        {
+            playerTransform = playerObj.transform;
+            return playerTransform;
+        }
+
+        return playerTransform;
     }
 
     void OnDisable()
@@ -49,7 +93,6 @@ public class segementGenerator : MonoBehaviour
         }
     }
 
-    // Call this from your collision / game-over logic when a fatal collision happens
     public void SetGameOver(bool gameOver = true)
     {
         isGameOver = gameOver;
@@ -111,10 +154,9 @@ public class segementGenerator : MonoBehaviour
     {
         while (true)
         {
-            // Always clean up segments the player has already passed
+            RefreshActivePlayerTransform();
             CleanupPassedSegments();
 
-            // Only generate new segments when active (not paused and not game over)
             if (!IsPausedOrEnded())
             {
                 EnsureSegmentsAhead();
@@ -129,7 +171,8 @@ public class segementGenerator : MonoBehaviour
         if (IsPausedOrEnded() || segment == null || segment.Length == 0)
             return;
 
-        float referenceZ = playerTransform != null ? playerTransform.position.z : startSegmentZ;
+        Transform activePlayer = RefreshActivePlayerTransform();
+        float referenceZ = activePlayer != null ? activePlayer.position.z : startSegmentZ;
         float targetMaxZ = referenceZ + spawnAheadDistance;
 
         int safetyCounter = 0;
@@ -156,7 +199,8 @@ public class segementGenerator : MonoBehaviour
 
     public void CleanupPassedSegments()
     {
-        if (playerTransform == null)
+        Transform activePlayer = RefreshActivePlayerTransform();
+        if (activePlayer == null)
             return;
 
         float halfLength = segmentLength * 0.5f;
@@ -170,9 +214,8 @@ public class segementGenerator : MonoBehaviour
                 continue;
             }
 
-            // Segment centered at pos.z runs from pos.z - halfLength to pos.z + halfLength
             float segmentEndZ = currentSegment.transform.position.z + halfLength;
-            if (playerTransform.position.z > segmentEndZ + destroyBehindDistance)
+            if (activePlayer.position.z > segmentEndZ + destroyBehindDistance)
             {
                 Destroy(currentSegment);
                 spawnedSegments.RemoveAt(i);

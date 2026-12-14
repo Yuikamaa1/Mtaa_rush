@@ -3,12 +3,16 @@
   "WorkspaceRootPath": "E:\\Unity game\\Mtaa_rush-2026-12-06-07-05-28\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Unity game\\Mtaa_rush-2026-12-06-07-05-28\\Assets\\scripts\\TrainColorRandomizer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\scripts\\TrainColorRandomizer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|e:\\unity game\\mtaa_rush-2026-12-06-07-05-28\\assets\\scripts\\selectedcharacterloader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\selectedcharacterloader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Unity game\\Mtaa_rush-2026-12-06-07-05-28\\Library\\PackageCache\\com.unity.render-pipelines.universal@a8b4b2fc3560\\Shaders\\Lit.shader||{3B902123-F8A7-4915-9F01-361F908088D0}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Library\\PackageCache\\com.unity.render-pipelines.universal@a8b4b2fc3560\\Shaders\\Lit.shader||{3B902123-F8A7-4915-9F01-361F908088D0}"
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|e:\\unity game\\mtaa_rush-2026-12-06-07-05-28\\assets\\scripts\\charactershopcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\charactershopcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|e:\\unity game\\mtaa_rush-2026-12-06-07-05-28\\assets\\scripts\\inscenepausemenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\inscenepausemenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,32 +22,45 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Lit.shader",
-              "DocumentMoniker": "E:\\Unity game\\Mtaa_rush-2026-12-06-07-05-28\\Library\\PackageCache\\com.unity.render-pipelines.universal@a8b4b2fc3560\\Shaders\\Lit.shader",
-              "RelativeDocumentMoniker": "Library\\PackageCache\\com.unity.render-pipelines.universal@a8b4b2fc3560\\Shaders\\Lit.shader",
-              "ToolTip": "E:\\Unity game\\Mtaa_rush-2026-12-06-07-05-28\\Library\\PackageCache\\com.unity.render-pipelines.universal@a8b4b2fc3560\\Shaders\\Lit.shader",
-              "RelativeToolTip": "Library\\PackageCache\\com.unity.render-pipelines.universal@a8b4b2fc3560\\Shaders\\Lit.shader",
-              "ViewState": "AgIAABUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002777|",
-              "WhenOpened": "2026-12-06T19:38:48.761Z",
+              "DocumentIndex": 0,
+              "Title": "SelectedCharacterLoader.cs",
+              "DocumentMoniker": "E:\\Unity game\\Mtaa_rush-2026-12-06-07-05-28\\Assets\\scripts\\SelectedCharacterLoader.cs",
+              "RelativeDocumentMoniker": "Assets\\scripts\\SelectedCharacterLoader.cs",
+              "ToolTip": "E:\\Unity game\\Mtaa_rush-2026-12-06-07-05-28\\Assets\\scripts\\SelectedCharacterLoader.cs",
+              "RelativeToolTip": "Assets\\scripts\\SelectedCharacterLoader.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAkwBwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T21:48:46.94Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "TrainColorRandomizer.cs",
-              "DocumentMoniker": "E:\\Unity game\\Mtaa_rush-2026-12-06-07-05-28\\Assets\\scripts\\TrainColorRandomizer.cs",
-              "RelativeDocumentMoniker": "Assets\\scripts\\TrainColorRandomizer.cs",
-              "ToolTip": "E:\\Unity game\\Mtaa_rush-2026-12-06-07-05-28\\Assets\\scripts\\TrainColorRandomizer.cs",
-              "RelativeToolTip": "Assets\\scripts\\TrainColorRandomizer.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "CharacterShopController.cs",
+              "DocumentMoniker": "E:\\Unity game\\Mtaa_rush-2026-12-06-07-05-28\\Assets\\scripts\\CharacterShopController.cs",
+              "RelativeDocumentMoniker": "Assets\\scripts\\CharacterShopController.cs",
+              "ToolTip": "E:\\Unity game\\Mtaa_rush-2026-12-06-07-05-28\\Assets\\scripts\\CharacterShopController.cs",
+              "RelativeToolTip": "Assets\\scripts\\CharacterShopController.cs",
+              "ViewState": "AgIAAAIBAAAAAAAAAAAcwCIBAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-07T08:51:27.641Z",
+              "WhenOpened": "2026-12-12T21:43:46.539Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "InScenePauseMenu.cs",
+              "DocumentMoniker": "E:\\Unity game\\Mtaa_rush-2026-12-06-07-05-28\\Assets\\scripts\\InScenePauseMenu.cs",
+              "RelativeDocumentMoniker": "Assets\\scripts\\InScenePauseMenu.cs",
+              "ToolTip": "E:\\Unity game\\Mtaa_rush-2026-12-06-07-05-28\\Assets\\scripts\\InScenePauseMenu.cs",
+              "RelativeToolTip": "Assets\\scripts\\InScenePauseMenu.cs",
+              "ViewState": "AgIAAKYAAAAAAAAAAAAswMEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T09:23:24.512Z",
               "EditorCaption": ""
             }
           ]

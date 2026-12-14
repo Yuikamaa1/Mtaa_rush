@@ -11,12 +11,12 @@ public class CollisionDetect : MonoBehaviour
     [SerializeField] AudioSource gameEndFX;
     [SerializeField] GameObject mainCam;
     [SerializeField] GameObject fadeOut;
-    [SerializeField] segementGenerator segmentGen; // Optional: assign in Inspector, or auto-found at runtime
+    [SerializeField] segementGenerator segmentGen;
 
     [Header("Pause / End Panel")]
     [SerializeField] GameObject pauseMenuPanel;
-    [SerializeField] GameObject pausedText; // Drag PausedText here
-    [SerializeField] GameObject gameOverHeaderText; // Optional: drag your collision/game-over text here
+    [SerializeField] GameObject pausedText;
+    [SerializeField] GameObject gameOverHeaderText;
 
     [Header("Collision Buttons (Only Play Again + Back)")]
     [SerializeField] GameObject playAgainButton;
@@ -48,11 +48,14 @@ public class CollisionDetect : MonoBehaviour
     {
         if (isHandlingCollision) return;
 
-        playerMovement movement = thePlayer != null ? thePlayer.GetComponent<playerMovement>() : null;
-        if (movement == null)
-            movement = other.GetComponentInParent<playerMovement>();
+        // Find the playerMovement on the colliding object or its parents
+        playerMovement hitMovement = other.GetComponentInParent<playerMovement>();
+        if (hitMovement == null && thePlayer != null)
+            hitMovement = thePlayer.GetComponent<playerMovement>();
 
-        if (movement == null) return;
+        if (hitMovement == null) return;
+
+        isHandlingCollision = true;
 
         if (segmentGen == null)
             segmentGen = FindFirstObjectByType<segementGenerator>();
@@ -63,37 +66,53 @@ public class CollisionDetect : MonoBehaviour
             segmentGen.CleanupPassedSegments();
         }
 
-        CameraShake shake = mainCam != null ? mainCam.GetComponent<CameraShake>() : null;
+        // Prefer the colliding character's own camera if available, else fallback to mainCam
+        GameObject activeCam = mainCam;
+        Camera hitCam = hitMovement.GetComponentInChildren<Camera>(true);
+        if (hitCam != null)
+            activeCam = hitCam.gameObject;
+
+        CameraShake shake = activeCam != null ? activeCam.GetComponent<CameraShake>() : null;
         if (shake != null)
             shake.TriggerShockShake();
 
-        isHandlingCollision = true;
         SaveLoad.saveData = true;
-        StartCoroutine(CollisionEnd());
+        StartCoroutine(CollisionEnd(hitMovement, activeCam));
     }
 
-    IEnumerator CollisionEnd()
+    IEnumerator CollisionEnd(playerMovement hitMovement, GameObject activeCam)
     {
         if (collisionFX != null)
             collisionFX.Play();
 
-        if (thePlayer != null)
+        if (hitMovement != null)
+            hitMovement.enabled = false;
+
+        // Resolve Animator from the colliding character first, then fallback to playerAnim
+        Animator targetAnim = null;
+        if (hitMovement != null)
         {
-            playerMovement movement = thePlayer.GetComponent<playerMovement>();
-            if (movement != null)
-                movement.enabled = false;
+            targetAnim = hitMovement.playerAnimator != null
+                ? hitMovement.playerAnimator
+                : hitMovement.GetComponentInChildren<Animator>(true);
         }
 
-        if (playerAnim != null)
+        if (targetAnim == null && playerAnim != null)
+            targetAnim = playerAnim.GetComponent<Animator>();
+
+        if (targetAnim != null)
         {
-            Animator anim = playerAnim.GetComponent<Animator>();
-            if (anim != null)
-                anim.Play("Falling Back Death");
+            // Ensure the mesh/animator GameObject is active so CrossFade/Play runs
+            if (!targetAnim.gameObject.activeInHierarchy)
+                targetAnim.gameObject.SetActive(true);
+
+            targetAnim.applyRootMotion = false;
+            targetAnim.CrossFadeInFixedTime("Falling Back Death", 0.08f, 0, 0f);
         }
 
-        if (mainCam != null)
+        if (activeCam != null)
         {
-            Animator camAnim = mainCam.GetComponent<Animator>();
+            Animator camAnim = activeCam.GetComponent<Animator>();
             if (camAnim != null)
                 camAnim.Play("collisionCam");
         }

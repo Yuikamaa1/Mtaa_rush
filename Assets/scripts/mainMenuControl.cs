@@ -12,10 +12,10 @@ public class mainMenuControl : MonoBehaviour
     [SerializeField] GameObject mainCam;
     [SerializeField] GameObject menuControls;
     [SerializeField] AudioSource buttonSelect;
+    [SerializeField] AudioSource mainMenuFX;
     public static bool hasClicked;
     [SerializeField] GameObject staticCam;
     [SerializeField] GameObject fadeIn;
-
 
     [SerializeField] int loadedCoins;
     [SerializeField] int loadedGems;
@@ -24,70 +24,199 @@ public class mainMenuControl : MonoBehaviour
     [SerializeField] GameObject gemDisplay;
     [SerializeField] GameObject distanceDisplay;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [Header("HUD Visibility")]
+    [SerializeField] GameObject mainMenuCurrencyHud;
+    [SerializeField] GameObject[] extraHudObjects;
+
+    [Header("Quit Confirmation UI")]
+    [SerializeField] GameObject quitConfirmPanel;
+    [SerializeField] float quitFadeDelay = 0.5f;
+
     void Start()
     {
+        PlayMainMenuFX();
 
+        if (quitConfirmPanel != null)
+            quitConfirmPanel.SetActive(false);
+
+        // Keep coin/gem/distance HUD hidden initially until triggered
+        SetHudDisplaysVisible(hasClicked);
         StartCoroutine(FadeInTurnOff());
 
         if (hasClicked == true)
         {
-            staticCam.SetActive(true);
-            animCam.SetActive(false);
-            menuControls.SetActive(true);
-            bounceText.SetActive(false);
-            bigButton.SetActive(false);
+            if (staticCam != null) staticCam.SetActive(true);
+            if (animCam != null) animCam.SetActive(false);
+            if (menuControls != null) menuControls.SetActive(true);
+            if (bounceText != null) bounceText.SetActive(false);
+            if (bigButton != null) bigButton.SetActive(false);
         }
     }
 
-    // Update is called once per frame
     void Update()
     {
-
     }
+
+    private void PlayMainMenuFX()
+    {
+        if (mainMenuFX != null)
+        {
+            mainMenuFX.loop = true;
+            if (!mainMenuFX.isPlaying)
+                mainMenuFX.Play();
+        }
+    }
+
     public void MenuBeginButton()
     {
         StartCoroutine(AnimCam());
     }
+
     public void startGame()
     {
+        SetHudDisplaysVisible(true);
         StartCoroutine(startButton());
+    }
+
+    // Hook this to the "Quit Game" button's OnClick()
+    public void OpenQuitConfirmation()
+    {
+        if (buttonSelect != null)
+            buttonSelect.Play();
+
+        if (quitConfirmPanel != null)
+            quitConfirmPanel.SetActive(true);
+    }
+
+    // Hook this to the "No / Cancel" button inside the confirmation popup
+    public void CancelQuitGame()
+    {
+        if (buttonSelect != null)
+            buttonSelect.Play();
+
+        if (quitConfirmPanel != null)
+            quitConfirmPanel.SetActive(false);
+    }
+
+    // Hook this to the "Yes / Confirm" button inside the confirmation popup
+    public void ConfirmQuitGame()
+    {
+        StartCoroutine(QuitGameRoutine());
+    }
+
+    private IEnumerator QuitGameRoutine()
+    {
+        if (buttonSelect != null)
+            buttonSelect.Play();
+
+        if (mainMenuFX != null && mainMenuFX.isPlaying)
+            mainMenuFX.Stop();
+
+        if (fadeOut != null)
+            fadeOut.SetActive(true);
+
+        yield return new WaitForSecondsRealtime(quitFadeDelay);
+
+        PlayerPrefs.Save();
+        Application.Quit();
+
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#endif
     }
 
     IEnumerator startButton()
     {
-        buttonSelect.Play();
-        fadeOut.SetActive(true);
+        if (buttonSelect != null)
+            buttonSelect.Play();
+
+        if (mainMenuFX != null && mainMenuFX.isPlaying)
+            mainMenuFX.Stop();
+
+        if (fadeOut != null)
+            fadeOut.SetActive(true);
+
         yield return new WaitForSeconds(1);
-        SceneManager.LoadScene(2); //current scene was 2
+        SceneManager.LoadScene("desertRun");
     }
+
     IEnumerator AnimCam()
     {
-        animCam.GetComponent<Animator>().Play("AnimMenuCam");
-        bounceText.SetActive(false);
-        bigButton.SetActive(false);
+        if (animCam != null)
+        {
+            Animator camAnim = animCam.GetComponent<Animator>();
+            if (camAnim != null)
+                camAnim.Play("AnimMenuCam");
+        }
+
+        if (bounceText != null) bounceText.SetActive(false);
+        if (bigButton != null) bigButton.SetActive(false);
+
         yield return new WaitForSeconds(1.5f);
-        fadeIn.SetActive(false);
-        mainCam.SetActive(true);
-        animCam.SetActive(false);
-        menuControls.SetActive(true);
+
+        if (fadeIn != null) fadeIn.SetActive(false);
+        if (mainCam != null) mainCam.SetActive(true);
+        if (animCam != null) animCam.SetActive(false);
+        if (menuControls != null) menuControls.SetActive(true);
+
+        SetHudDisplaysVisible(true);
         hasClicked = true;
     }
+
     IEnumerator FadeInTurnOff()
     {
         yield return new WaitForSeconds(0.05f);
-
-        loadedCoins = PlayerPrefs.GetInt("COINSAVE");
-        loadedGems = PlayerPrefs.GetInt("GEMSAVE");
-        loadedDistance = PlayerPrefs.GetInt("DISTANCESAVE");
-
-        coinDisplay.GetComponent<TMPro.TMP_Text>().text = FormatCoins(loadedCoins);
-        gemDisplay.GetComponent<TMPro.TMP_Text>().text = "" + loadedGems;
-        distanceDisplay.GetComponent<TMPro.TMP_Text>().text = FormatDistance(loadedDistance);
-
+        RefreshHudTexts();
 
         yield return new WaitForSeconds(1);
-        fadeIn.SetActive(false);
+        if (fadeIn != null) fadeIn.SetActive(false);
+    }
+
+    private void RefreshHudTexts()
+    {
+        loadedCoins = PlayerPrefs.GetInt("COINSAVE", 0);
+        loadedGems = PlayerPrefs.GetInt("GEMSAVE", 0);
+        loadedDistance = PlayerPrefs.GetInt("DISTANCESAVE", 0);
+
+        if (coinDisplay != null)
+        {
+            var tmp = coinDisplay.GetComponentInChildren<TMPro.TMP_Text>(true);
+            if (tmp != null) tmp.text = FormatCoins(loadedCoins);
+        }
+
+        if (gemDisplay != null)
+        {
+            var tmp = gemDisplay.GetComponentInChildren<TMPro.TMP_Text>(true);
+            if (tmp != null) tmp.text = loadedGems.ToString();
+        }
+
+        if (distanceDisplay != null)
+        {
+            var tmp = distanceDisplay.GetComponentInChildren<TMPro.TMP_Text>(true);
+            if (tmp != null) tmp.text = FormatDistance(loadedDistance);
+        }
+    }
+
+    private void SetHudDisplaysVisible(bool visible)
+    {
+        if (mainMenuCurrencyHud != null)
+            mainMenuCurrencyHud.SetActive(visible);
+
+        if (coinDisplay != null) coinDisplay.SetActive(visible);
+        if (gemDisplay != null) gemDisplay.SetActive(visible);
+        if (distanceDisplay != null) distanceDisplay.SetActive(visible);
+
+        if (extraHudObjects != null)
+        {
+            for (int i = 0; i < extraHudObjects.Length; i++)
+            {
+                if (extraHudObjects[i] != null)
+                    extraHudObjects[i].SetActive(visible);
+            }
+        }
+
+        if (visible)
+            RefreshHudTexts();
     }
 
     private string FormatCoins(int coins)
@@ -108,5 +237,15 @@ public class mainMenuControl : MonoBehaviour
             return inKm.ToString("0.#") + " km";
         }
         return distance.ToString() + " m";
+    }
+    public void OpenCharacterShop()
+    {
+        if (buttonSelect != null)
+            buttonSelect.Play();
+
+        if (mainMenuFX != null && mainMenuFX.isPlaying)
+            mainMenuFX.Stop();
+
+        SceneManager.LoadScene("chooseCharacter");
     }
 }

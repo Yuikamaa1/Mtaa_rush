@@ -1,10 +1,14 @@
 using System.Collections;
 using UnityEngine;
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.EnhancedTouch;
+#endif
 
 public class playerMovement : MonoBehaviour
 {
     [Header("Speed & Lane Settings")]
-    public float playerSpeed = 9f;
+    public float playerSpeed = 6f;
     public float laneSwitchSpeed = 12f;
     public float laneDistance = 2f;
     private int currentLane = 1; // 0 = Left, 1 = Middle, 2 = Right
@@ -15,7 +19,10 @@ public class playerMovement : MonoBehaviour
     public float slideDuration = 0.75f;
 
     [Header("Swipe Settings")]
-    public float minSwipeDistance = 50f; // Pixels required to count as a swipe
+    [Tooltip("Minimum swipe distance in pixels (scaled automatically for high-DPI screens).")]
+    public float minSwipeDistance = 45f;
+    [Tooltip("Trigger swipe as soon as distance is reached instead of waiting for finger lift.")]
+    public bool triggerOnDragThreshold = true;
 
     [Header("Respawn / Second-Chance Settings")]
     public int respawnsLeft = 1;
@@ -50,6 +57,7 @@ public class playerMovement : MonoBehaviour
 
     private Vector2 touchStartPos;
     private bool isTrackingTouch = false;
+    private bool swipeConsumedThisTouch = false;
 
     void Start()
     {
@@ -89,12 +97,18 @@ public class playerMovement : MonoBehaviour
 
     void OnEnable()
     {
+#if ENABLE_INPUT_SYSTEM
+        EnhancedTouchSupport.Enable();
+#endif
         if (distanceCoroutine == null)
             distanceCoroutine = StartCoroutine(AddDistanceRoutine());
     }
 
     void OnDisable()
     {
+#if ENABLE_INPUT_SYSTEM
+        EnhancedTouchSupport.Disable();
+#endif
         if (distanceCoroutine != null)
         {
             StopCoroutine(distanceCoroutine);
@@ -127,8 +141,16 @@ public class playerMovement : MonoBehaviour
         transform.position = Vector3.Lerp(transform.position, desiredPos, lerpFactor);
     }
 
+    private float GetEffectiveMinSwipeDistance()
+    {
+        // Scale relative to a 1080p reference height so 1080p/1440p/2400p screens feel consistent
+        float scale = Mathf.Clamp(Screen.height / 1080f, 0.75f, 2.2f);
+        return Mathf.Max(20f, minSwipeDistance * scale);
+    }
+
     void HandleInput()
     {
+#if ENABLE_LEGACY_INPUT_MANAGER
         if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow))
             MoveLeft();
 
@@ -143,32 +165,96 @@ public class playerMovement : MonoBehaviour
 
         if (Input.touchCount > 0)
         {
-            Touch touch = Input.GetTouch(0);
+            UnityEngine.Touch touch = Input.GetTouch(0);
+            ProcessTouchSample(touch.position, touch.phase);
+        }
+#endif
 
-            if (touch.phase == TouchPhase.Began)
+#if ENABLE_INPUT_SYSTEM
+        var keyboard = Keyboard.current;
+        if (keyboard != null)
+        {
+            if (keyboard.leftArrowKey.wasPressedThisFrame || keyboard.aKey.wasPressedThisFrame)
+                MoveLeft();
+
+            if (keyboard.rightArrowKey.wasPressedThisFrame || keyboard.dKey.wasPressedThisFrame)
+                MoveRight();
+
+            if (keyboard.upArrowKey.wasPressedThisFrame || keyboard.wKey.wasPressedThisFrame || keyboard.spaceKey.wasPressedThisFrame)
+                Jump();
+
+            if (keyboard.downArrowKey.wasPressedThisFrame || keyboard.sKey.wasPressedThisFrame)
+                Slide();
+        }
+
+        var activeTouches = UnityEngine.InputSystem.EnhancedTouch.Touch.activeTouches;
+        if (activeTouches.Count > 0)
+        {
+            var touch = activeTouches[0];
+            UnityEngine.TouchPhase mappedPhase = touch.phase switch
             {
-                touchStartPos = touch.position;
-                isTrackingTouch = true;
-            }
-            else if ((touch.phase == TouchPhase.Ended || touch.phase == TouchPhase.Canceled) && isTrackingTouch)
+                UnityEngine.InputSystem.TouchPhase.Began => UnityEngine.TouchPhase.Began,
+                UnityEngine.InputSystem.TouchPhase.Moved => UnityEngine.TouchPhase.Moved,
+                UnityEngine.InputSystem.TouchPhase.Stationary => UnityEngine.TouchPhase.Stationary,
+                UnityEngine.InputSystem.TouchPhase.Ended => UnityEngine.TouchPhase.Ended,
+                UnityEngine.InputSystem.TouchPhase.Canceled => UnityEngine.TouchPhase.Canceled,
+                _ => UnityEngine.TouchPhase.Stationary
+            };
+            ProcessTouchSample(touch.screenPosition, mappedPhase);
+        }
+#endif
+    }
+
+    private void ProcessTouchSample(Vector2 currentPos, UnityEngine.TouchPhase phase)
+    {
+        if (phase == UnityEngine.TouchPhase.Began)
+        {
+            touchStartPos = currentPos;
+            isTrackingTouch = true;
+            swipeConsumedThisTouch = false;
+            return;
+        }
+
+        if (!isTrackingTouch)
+            return;
+
+        Vector2 delta = currentPos - touchStartPos;
+        float threshold = GetEffectiveMinSwipeDistance();
+
+        if (!swipeConsumedThisTouch && (triggerOnDragThreshold || phase == UnityEngine.TouchPhase.Ended))
+        {
+            if (delta.magnitude >= threshold)
             {
-                isTrackingTouch = false;
-                Vector2 delta = touch.position - touchStartPos;
+                DispatchSwipeDirection(delta);
+                swipeConsumedThisTouch = true;
 
-                if (delta.magnitude < minSwipeDistance)
-                    return;
-
-                if (Mathf.Abs(delta.x) > Mathf.Abs(delta.y))
-                {
-                    if (delta.x < 0f) MoveLeft();
-                    else MoveRight();
-                }
-                else
-                {
-                    if (delta.y > 0f) Jump();
-                    else Slide();
-                }
+                // Reset origin so continuous swipes work without lifting finger
+                touchStartPos = currentPos;
             }
+        }
+
+        if (phase == UnityEngine.TouchPhase.Ended || phase == UnityEngine.TouchPhase.Canceled)
+        {
+            isTrackingTouch = false;
+            swipeConsumedThisTouch = false;
+        }
+    }
+
+    private void DispatchSwipeDirection(Vector2 delta)
+    {
+        if (Mathf.Abs(delta.x) > Mathf.Abs(delta.y))
+        {
+            if (delta.x < 0f)
+                MoveLeft();
+            else
+                MoveRight();
+        }
+        else
+        {
+            if (delta.y > 0f)
+                Jump();
+            else
+                Slide();
         }
     }
 
