@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class segementGenerator : MonoBehaviour
 {
-    public GameObject[] segment;
+    public GameObject[] segment; // Put segment2..segment8 here (exclude StartSegment)
     public GameObject[] allowedStartSegments; // StartSegment, segment2, segment3, segment4, segment5, segment8
     public Transform playerTransform;
 
@@ -19,17 +19,24 @@ public class segementGenerator : MonoBehaviour
     [SerializeField] float destroyBehindDistance = 15f;
     [SerializeField] float checkInterval = 0.2f;
 
+    [Header("Anti-Repeat Cycle")]
+    [Tooltip("Cycles through all non-null prefabs in 'segment' before any can repeat.")]
+    [SerializeField] bool useCycleWithoutRepeats = true;
+
     [Header("Runtime Spawn State")]
     [SerializeField] int zPos = 26;
     [SerializeField] int segmentNum;
     [SerializeField] bool isGameOver = false;
 
     private readonly List<GameObject> spawnedSegments = new List<GameObject>();
+    private readonly List<int> segmentBag = new List<int>();
+    private int lastSpawnedIndex = -1;
     private Coroutine generatorRoutine;
 
     void Start()
     {
         RefreshActivePlayerTransform();
+        ResetCycleBag();
 
         if (!useExternalStartController)
         {
@@ -103,10 +110,74 @@ public class segementGenerator : MonoBehaviour
         return isGameOver || Time.timeScale <= 0.001f;
     }
 
+    private void ResetCycleBag()
+    {
+        segmentBag.Clear();
+        if (segment == null || segment.Length == 0)
+            return;
+
+        for (int i = 0; i < segment.Length; i++)
+        {
+            if (segment[i] != null)
+                segmentBag.Add(i);
+        }
+
+        ShuffleBag();
+    }
+
+    private void ShuffleBag()
+    {
+        for (int i = segmentBag.Count - 1; i > 0; i--)
+        {
+            int j = Random.Range(0, i + 1);
+            int temp = segmentBag[i];
+            segmentBag[i] = segmentBag[j];
+            segmentBag[j] = temp;
+        }
+
+        // Prevent back-to-back repeat across cycle boundaries
+        if (segmentBag.Count > 1 && segmentBag[segmentBag.Count - 1] == lastSpawnedIndex)
+        {
+            int swapIndex = Random.Range(0, segmentBag.Count - 1);
+            int temp = segmentBag[segmentBag.Count - 1];
+            segmentBag[segmentBag.Count - 1] = segmentBag[swapIndex];
+            segmentBag[swapIndex] = temp;
+        }
+    }
+
+    private int GetNextSegmentIndex()
+    {
+        if (segment == null || segment.Length == 0)
+            return -1;
+
+        if (!useCycleWithoutRepeats)
+        {
+            int pick = Random.Range(0, segment.Length);
+            if (segment.Length > 1 && pick == lastSpawnedIndex)
+                pick = (pick + 1) % segment.Length;
+            lastSpawnedIndex = pick;
+            return pick;
+        }
+
+        if (segmentBag.Count == 0)
+            ResetCycleBag();
+
+        if (segmentBag.Count == 0)
+            return -1;
+
+        int lastIdx = segmentBag.Count - 1;
+        int chosenIndex = segmentBag[lastIdx];
+        segmentBag.RemoveAt(lastIdx);
+        lastSpawnedIndex = chosenIndex;
+        return chosenIndex;
+    }
+
     void SpawnStartingSegment()
     {
         isGameOver = false;
         spawnedSegments.Clear();
+        lastSpawnedIndex = -1;
+        ResetCycleBag();
         zPos = startSegmentZ + segmentLength;
 
         if (allowedStartSegments == null || allowedStartSegments.Length == 0)
@@ -179,9 +250,11 @@ public class segementGenerator : MonoBehaviour
         while (zPos <= targetMaxZ && safetyCounter < 50)
         {
             safetyCounter++;
-            segmentNum = Random.Range(0, segment.Length);
-            GameObject chosenPrefab = segment[segmentNum];
+            segmentNum = GetNextSegmentIndex();
+            if (segmentNum < 0)
+                break;
 
+            GameObject chosenPrefab = segment[segmentNum];
             if (chosenPrefab == null)
                 continue;
 

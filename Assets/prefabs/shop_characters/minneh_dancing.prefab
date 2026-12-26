@@ -22,15 +22,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ef070356608a68c4aa5086fac3ccfcd4, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.9
+      value: 2.62372
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ef070356608a68c4aa5086fac3ccfcd4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.76
+      value: 0.79085
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ef070356608a68c4aa5086fac3ccfcd4, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -21.95
+      value: -22.23118
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ef070356608a68c4aa5086fac3ccfcd4, type: 3}
       propertyPath: m_LocalRotation.w
@@ -64,6 +64,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: minneh_dancing
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ef070356608a68c4aa5086fac3ccfcd4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1285705782834317151, guid: ef070356608a68c4aa5086fac3ccfcd4, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 172526935eab0654a908370aff5731c3, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

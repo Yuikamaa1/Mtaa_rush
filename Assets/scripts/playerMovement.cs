@@ -9,12 +9,12 @@ public class playerMovement : MonoBehaviour
 {
     [Header("Speed & Lane Settings")]
     public float playerSpeed = 6f;
-    public float laneSwitchSpeed = 12f;
+    public float laneSwitchSpeed = 20f;
     public float laneDistance = 2f;
     private int currentLane = 1; // 0 = Left, 1 = Middle, 2 = Right
 
     [Header("Jump & Slide Timing")]
-    public float jumpHeight = 1.3f;
+    public float jumpHeight = 2f;
     public float jumpDuration = 0.68f;
     public float slideDuration = 0.75f;
 

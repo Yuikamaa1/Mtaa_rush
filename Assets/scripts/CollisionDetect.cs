@@ -13,6 +13,10 @@ public class CollisionDetect : MonoBehaviour
     [SerializeField] GameObject fadeOut;
     [SerializeField] segementGenerator segmentGen;
 
+    [Header("Crash Animation")]
+    [SerializeField] string fallBackStateName = "Falling Back Death";
+    [SerializeField] string[] triggersToReset = { "Jump", "Slide", "Stumble" };
+
     [Header("Pause / End Panel")]
     [SerializeField] GameObject pauseMenuPanel;
     [SerializeField] GameObject pausedText;
@@ -37,6 +41,7 @@ public class CollisionDetect : MonoBehaviour
     [SerializeField] bool pauseTimeOnOpen = false;
 
     private bool isHandlingCollision = false;
+    private bool hasFallen = false;
 
     void Awake()
     {
@@ -46,7 +51,7 @@ public class CollisionDetect : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (isHandlingCollision) return;
+        if (isHandlingCollision || hasFallen) return;
 
         // Find the playerMovement on the colliding object or its parents
         playerMovement hitMovement = other.GetComponentInParent<playerMovement>();
@@ -56,6 +61,7 @@ public class CollisionDetect : MonoBehaviour
         if (hitMovement == null) return;
 
         isHandlingCollision = true;
+        hasFallen = true;
 
         if (segmentGen == null)
             segmentGen = FindFirstObjectByType<segementGenerator>();
@@ -107,7 +113,8 @@ public class CollisionDetect : MonoBehaviour
                 targetAnim.gameObject.SetActive(true);
 
             targetAnim.applyRootMotion = false;
-            targetAnim.CrossFadeInFixedTime("Falling Back Death", 0.08f, 0, 0f);
+            ResetConflictingTriggers(targetAnim);
+            targetAnim.CrossFadeInFixedTime(fallBackStateName, 0.08f, 0, 0f);
         }
 
         if (activeCam != null)
@@ -158,5 +165,17 @@ public class CollisionDetect : MonoBehaviour
 
         if (pauseTimeOnOpen)
             Time.timeScale = 0f;
+    }
+
+    private void ResetConflictingTriggers(Animator anim)
+    {
+        if (anim == null || triggersToReset == null) return;
+
+        for (int i = 0; i < triggersToReset.Length; i++)
+        {
+            string trig = triggersToReset[i];
+            if (!string.IsNullOrEmpty(trig))
+                anim.ResetTrigger(trig);
+        }
     }
 }
